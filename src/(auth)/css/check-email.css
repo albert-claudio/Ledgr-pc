@@ -1,0 +1,143 @@
+.check-email-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(92, 225, 230, 0.2), transparent 36%),
+    radial-gradient(circle at 92% 5%, rgba(77, 212, 217, 0.18), transparent 32%),
+    linear-gradient(180deg, #111417 0%, #0a0d0f 100%);
+}
+
+.check-email-card {
+  width: min(100%, 460px);
+  border: 1px solid #2a2b2e;
+  border-radius: 16px;
+  background: rgba(17, 18, 19, 0.94);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+  padding: 30px;
+}
+
+.check-email-logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  font-weight: 800;
+  color: #111;
+  background: #fff;
+}
+
+.check-email-title {
+  margin: 0;
+  text-align: center;
+  color: #fff;
+  font-size: 1.44rem;
+  font-weight: 700;
+}
+
+.check-email-body {
+  margin: 12px 0 18px;
+  text-align: center;
+  color: #c3ccd2;
+  line-height: 1.5;
+}
+
+.check-email-body strong {
+  color: #fff;
+}
+
+.check-email-primary {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #001011;
+  background: linear-gradient(90deg, #5ce1e6 0%, #4dd4d9 100%);
+}
+
+.check-email-primary:hover {
+  filter: brightness(1.04);
+}
+
+.check-email-ghost {
+  width: 100%;
+  margin-top: 10px;
+  border: 0;
+  background: transparent;
+  color: #9edfe0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.check-email-ghost:hover {
+  text-decoration: underline;
+}
+
+.check-email-divider {
+  margin: 16px 0 12px;
+  border-top: 1px solid #2a2b2e;
+}
+
+.check-email-link-btn {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #2a2b2e;
+  border-radius: 10px;
+  background: rgba(23, 24, 26, 0.95);
+  color: #9edfe0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.check-email-link-btn:hover:enabled {
+  border-color: #5ce1e6;
+}
+
+.check-email-link-btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.check-email-message {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.check-email-message-error {
+  color: #ff8e8e;
+}
+
+.check-email-message-ok {
+  color: #9de7b5;
+}
+
+@media (max-width: 560px) {
+  .check-email-page {
+    padding: 12px;
+  }
+
+  .check-email-card {
+    padding: 20px 16px;
+  }
+
+  .check-email-logo {
+    width: 56px;
+    height: 56px;
+    font-size: 32px;
+  }
+
+  .check-email-title {
+    font-size: 1.25rem;
+  }
+}

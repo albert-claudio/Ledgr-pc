@@ -1,0 +1,374 @@
+.signup-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(92, 225, 230, 0.2), transparent 36%),
+    radial-gradient(circle at 92% 5%, rgba(77, 212, 217, 0.18), transparent 32%),
+    linear-gradient(180deg, #111417 0%, #0a0d0f 100%);
+}
+
+.signup-shell {
+  width: min(100%, 1120px);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid #2a2b2e;
+  box-shadow: 0 28px 75px rgba(0, 0, 0, 0.42);
+  background: rgba(10, 12, 13, 0.7);
+}
+
+.signup-hero {
+  padding: 56px 52px;
+  background:
+    linear-gradient(145deg, rgba(92, 225, 230, 0.2) 0%, rgba(77, 212, 217, 0.06) 45%, rgba(12, 16, 19, 0.15) 100%),
+    linear-gradient(180deg, rgba(13, 16, 18, 0.97) 0%, rgba(10, 13, 15, 0.98) 100%);
+  color: #f2f8fa;
+}
+
+.signup-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgba(146, 232, 236, 0.4);
+  border-radius: 999px;
+  color: #bde8ea;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+
+.signup-hero-title {
+  margin: 0;
+  max-width: 19ch;
+  color: #ffffff;
+  font-size: clamp(1.95rem, 2.1vw, 2.6rem);
+  line-height: 1.08;
+}
+
+.signup-hero-text {
+  margin: 18px 0 0;
+  max-width: 48ch;
+  color: #c1d2d8;
+  line-height: 1.6;
+}
+
+.signup-hero-list {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.signup-hero-list li {
+  position: relative;
+  padding-left: 18px;
+  color: #d9e8ed;
+  font-size: 0.95rem;
+}
+
+.signup-hero-list li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #5ce1e6;
+  position: absolute;
+  left: 0;
+  top: 9px;
+}
+
+.signup-card {
+  background: rgba(17, 18, 19, 0.94);
+  padding: 36px 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.signup-logo {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 16px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  font-weight: 800;
+  color: #111;
+  background: #fff;
+}
+
+.signup-title {
+  margin: 0 0 20px;
+  text-align: center;
+  color: #fff;
+  font-size: 1.42rem;
+  font-weight: 700;
+}
+
+.signup-form {
+  display: grid;
+  gap: 12px;
+}
+
+.signup-field {
+  display: grid;
+  gap: 7px;
+}
+
+.signup-label {
+  color: #d0d6db;
+  font-size: 0.86rem;
+}
+
+.signup-input {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #2a2b2e;
+  border-radius: 10px;
+  background: rgba(23, 24, 26, 0.95);
+  color: #fff;
+  padding: 0 12px;
+  font-size: 0.95rem;
+}
+
+.signup-input::placeholder {
+  color: #8b8b8b;
+}
+
+.signup-input:focus {
+  outline: none;
+  border-color: #5ce1e6;
+  box-shadow: 0 0 0 3px rgba(92, 225, 230, 0.15);
+}
+
+.signup-password-wrap {
+  position: relative;
+}
+
+.signup-input-password {
+  padding-right: 90px;
+}
+
+.signup-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 9px;
+  background: transparent;
+  color: #b7dfe0;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.signup-toggle:hover {
+  background: rgba(92, 225, 230, 0.12);
+}
+
+.signup-hint {
+  margin: -4px 0 0;
+  color: #9fb2b9;
+  font-size: 0.8rem;
+}
+
+.signup-hint-ok {
+  color: #9de7b5;
+}
+
+.signup-hint-error {
+  color: #ff8e8e;
+}
+
+.signup-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.signup-suggestion {
+  height: 30px;
+  border: 1px solid #2a2b2e;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding: 0 10px;
+  font-size: 0.78rem;
+}
+
+.signup-suggestion:hover {
+  background: rgba(92, 225, 230, 0.2);
+}
+
+.signup-message {
+  margin: 0;
+  font-size: 0.83rem;
+}
+
+.signup-message-error {
+  color: #ff8e8e;
+}
+
+.signup-message-ok {
+  color: #9de7b5;
+}
+
+.signup-button {
+  margin-top: 6px;
+  height: 46px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #001011;
+  background: linear-gradient(90deg, #5ce1e6 0%, #4dd4d9 100%);
+}
+
+.signup-button:hover:enabled {
+  filter: brightness(1.04);
+}
+
+.signup-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.68;
+}
+
+.signup-footer {
+  margin: 4px 0 0;
+  text-align: center;
+  color: #d0d6db;
+  font-size: 0.87rem;
+}
+
+.signup-link {
+  color: #9edfe0;
+  text-decoration: none;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+.signup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.signup-popup {
+  width: min(100%, 300px);
+  border: 1px solid #2a2b2e;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  background: #111213;
+}
+
+.signup-popup-title {
+  display: block;
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.signup-popup-text {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 1024px) {
+  .signup-page {
+    padding: 22px;
+  }
+
+  .signup-shell {
+    grid-template-columns: 1fr;
+    max-width: 780px;
+  }
+
+  .signup-hero {
+    padding: 36px;
+    border-bottom: 1px solid #2a2b2e;
+  }
+
+  .signup-hero-title {
+    max-width: 22ch;
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+  }
+
+  .signup-card {
+    padding: 34px;
+  }
+}
+
+@media (max-width: 768px) {
+  .signup-hero {
+    padding: 26px 22px;
+  }
+
+  .signup-hero-list {
+    display: none;
+  }
+
+  .signup-card {
+    padding: 28px 22px;
+  }
+}
+
+@media (max-width: 560px) {
+  .signup-page {
+    padding: 12px;
+  }
+
+  .signup-shell {
+    border-radius: 14px;
+  }
+
+  .signup-hero {
+    padding: 20px 16px;
+  }
+
+  .signup-hero-badge {
+    margin-bottom: 12px;
+  }
+
+  .signup-hero-title {
+    font-size: 1.38rem;
+  }
+
+  .signup-hero-text {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .signup-card {
+    padding: 20px 16px;
+  }
+
+  .signup-logo {
+    width: 56px;
+    height: 56px;
+    font-size: 32px;
+  }
+
+  .signup-title {
+    font-size: 1.24rem;
+  }
+}
