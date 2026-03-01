@@ -1,16 +1,39 @@
-# React + Vite
+# 🎮 Ledgr
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Ledgr é um livro de registro para gamers.
 
-Currently, two official plugins are available:
+Ledgr é uma plataforma social de acompanhamento de jogos criada para jogadores que desejam registrar e compartilhar sua jornada gamer. Conecte sua biblioteca Steam, acompanhe seu progresso e compartilhe suas experiências com uma comunidade apaixonada por games.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Pare de apenas jogar — comece a registrar suas experiências.**
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Funcionalidades
 
-## Expanding the ESLint configuration
+* **🔗 Integração com a Steam:** Sincronize sua biblioteca de jogos automaticamente.
+* **📊 Registro de Progresso:** Acompanhe seu avanço, conquistas e tempo de jogo.
+* **📝 Publicações e Avaliações:** Compartilhe suas experiências e escreva reviews dos jogos que zerou.
+* **👥 Interação Social:** Conecte-se e interaja com outros jogadores da comunidade.
+* **📚 Histórico Pessoal:** Mantenha um catálogo organizado de toda a sua jornada gamer.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Tecnologias Utilizadas
+
+O projeto utiliza uma arquitetura separada para o cliente e o servidor:
+
+* **Frontend:** React.js
+* **Backend:** Python com Django
+* **Banco de Dados:** SQL
+* **Integrações Externas:** API da Steam
+
+## 🎯 Objetivo do Projeto
+
+O Ledgr foi desenvolvido com o objetivo de unir organização pessoal e interação social, criando um espaço dedicado onde os jogadores possam não apenas acompanhar sua própria evolução, mas também trocar experiências em uma comunidade focada.
+
+## 🚧 Status do Projeto
+
+Em desenvolvimento
+
+## 👩‍💻 Autores
+
+* Albert Claudio
+* Bianca Senna
