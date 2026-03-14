@@ -1,0 +1,81 @@
+.steam-auth-page {
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+}
+
+.steam-auth-page__card {
+  width: min(100%, 440px);
+  padding: 28px;
+  border: 1px solid #222b30;
+  border-radius: 22px;
+  text-align: center;
+  background: rgba(16, 19, 22, 0.88);
+}
+
+.steam-auth-page__badge {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.steam-auth-page__badge--loading {
+  color: #dff8f9;
+  background: rgba(92, 225, 230, 0.12);
+}
+
+.steam-auth-page__badge--success {
+  color: #d9f8e3;
+  background: rgba(105, 210, 168, 0.14);
+}
+
+.steam-auth-page__badge--error {
+  color: #ffd7d7;
+  background: rgba(255, 110, 110, 0.14);
+}
+
+.steam-auth-page__card h2 {
+  margin: 0;
+  color: #ffffff;
+}
+
+.steam-auth-page__card p {
+  margin: 14px 0 0;
+  color: #abc0c6;
+  line-height: 1.6;
+}
+
+.steam-auth-page__progress {
+  margin-top: 18px;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.steam-auth-page__progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5ce1e6 0%, #4dd4d9 100%);
+  transition: width 0.3s ease;
+}
+
+.steam-auth-page__link {
+  margin-top: 20px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #001011;
+  font-weight: 700;
+  background: linear-gradient(90deg, #5ce1e6 0%, #4dd4d9 100%);
+}

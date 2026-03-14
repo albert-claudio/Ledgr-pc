@@ -1,97 +1,101 @@
-import { supabase } from '@/lib/supabase';
-import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
-import {
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  StatusBar,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { updatePassword } from '../lib/auth';
+import { useSupabaseAuth } from '../providers/SupabaseAuthProvider';
+import './css/reset-password.css';
 
-export default function ResetPasswordScreen() {
-  const router = useRouter();
+export default function ResetPassword() {
+  const navigate = useNavigate();
+  const { configError, user } = useSupabaseAuth();
+
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [ok, setOk] = useState<string | null>(null);
 
-  const handleUpdatePassword = async () => {
-    if (!password.trim()) {
-      Alert.alert("Erro", "Digite uma nova senha.");
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setErr(null);
+    setOk(null);
+
+    if (!user) {
+      setErr('Sessao de recuperacao nao encontrada. Abra o link recebido por e-mail novamente.');
       return;
     }
-    setLoading(true);
-    // Como o app abriu pelo link mágico, a sessão já deve estar ativa (ou o token foi processado).
-    // Apenas atualizamos o usuário.
-    const { error } = await supabase.auth.updateUser({
-      password: password
-    });
 
-    if (error) {
-      Alert.alert("Erro", "Não foi possível atualizar a senha. Tente novamente.");
-    } else {
-      Alert.alert("Sucesso", "Sua senha foi alterada!");
-      // Como o usuário já está logado, podemos redirecionar para a Home (tabs)
-      router.replace('/(tabs)'); 
+    if (password.trim().length < 6) {
+      setErr('A nova senha precisa ter pelo menos 6 caracteres.');
+      return;
     }
-    setLoading(false);
-  };
+
+    if (password !== confirmPassword) {
+      setErr('As senhas nao coincidem.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const result = await updatePassword(password);
+
+      if (!result.success) {
+        setErr(result.message || 'Nao foi possivel atualizar a senha.');
+        return;
+      }
+
+      setOk(result.message || 'Senha atualizada com sucesso.');
+      window.setTimeout(() => navigate(result.redirectTo || '/home'), 900);
+    } catch (error) {
+      setErr(error instanceof Error ? error.message : 'Nao foi possivel atualizar a senha.');
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#000" />
-      <LinearGradient colors={['rgba(0,0,0,0.85)','rgba(0,0,0,0.95)','#000']} style={{ flex:1 }}>
-        <KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':'height'} style={{ flex:1 }}>
-          <View style={styles.wrap}>
-            <View style={styles.logo}><Text style={styles.logoTxt}>L</Text></View>
-            <Text style={styles.title}>Nova Senha</Text>
+    <main className="reset-password-page">
+      <section className="reset-password-shell" aria-label="Atualizacao de senha">
+        <div className="reset-password-logo" aria-hidden="true">
+          L
+        </div>
 
-            <View style={styles.form}>
-              <TextInput
-                placeholder="Digite a nova senha"
-                placeholderTextColor="#8b8b8b"
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry
-                autoCapitalize="none"
-                style={{ ...styles.input, marginBottom: 20 }}
-              />
-              
-              <TouchableOpacity
-                style={[styles.primaryBtn, loading && { opacity:0.6 }]}
-                onPress={handleUpdatePassword}
-                disabled={loading}
-                activeOpacity={0.85}
-              >
-                <LinearGradient colors={['#5CE1E6','#4DD4D9']} style={styles.btnGrad} start={{x:0,y:0}} end={{x:1,y:0}}>
-                  <Text style={styles.primaryTxt}>{loading ? 'Atualizando...' : 'Salvar Nova Senha'}</Text>
-                </LinearGradient>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </KeyboardAvoidingView>
-      </LinearGradient>
-    </SafeAreaView>
+        <h1 className="reset-password-title">Nova senha</h1>
+        <p className="reset-password-subtitle">Defina uma nova senha para concluir sua recuperacao.</p>
+
+        <form className="reset-password-form" onSubmit={handleSubmit}>
+          <input
+            className="reset-password-input"
+            type="password"
+            placeholder="Nova senha"
+            autoComplete="new-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
+
+          <input
+            className="reset-password-input"
+            type="password"
+            placeholder="Confirmar nova senha"
+            autoComplete="new-password"
+            value={confirmPassword}
+            onChange={(event) => setConfirmPassword(event.target.value)}
+          />
+
+          {err ? <p className="reset-password-message reset-password-message-error">{err}</p> : null}
+          {ok ? <p className="reset-password-message reset-password-message-ok">{ok}</p> : null}
+          {configError ? <p className="reset-password-message reset-password-message-error">{configError}</p> : null}
+
+          <button className="reset-password-button" type="submit" disabled={loading}>
+            {loading ? 'Atualizando...' : 'Salvar nova senha'}
+          </button>
+
+          <p className="reset-password-footer">
+            <Link className="reset-password-link" to="/login">
+              Voltar ao login
+            </Link>
+          </p>
+        </form>
+      </section>
+    </main>
   );
 }
-
-const styles = StyleSheet.create({
-  container:{ flex:1, backgroundColor:'#000' },
-  wrap:{ flex:1, justifyContent:'center', alignItems:'center', paddingHorizontal:28 },
-  logo:{ width:84, height:84, backgroundColor:'#fff', justifyContent:'center', alignItems:'center', marginBottom:20 },
-  logoTxt:{ fontSize:48, fontWeight:'800', color:'#000' },
-  title:{ color:'#fff', fontSize:22, fontWeight:'700', marginBottom:18 },
-  form:{ width:'100%', maxWidth:360 },
-  input:{
-    height:50, borderWidth:1, borderColor:'#2a2b2e', borderRadius:10,
-    paddingHorizontal:14, fontSize:16, color:'#fff', backgroundColor:'rgba(23,24,26,0.9)'
-  },
-  primaryBtn:{ marginTop:6, borderRadius:10, overflow:'hidden', elevation:2 },
-  btnGrad:{ paddingVertical:14, alignItems:'center', justifyContent:'center' },
-  primaryTxt:{ fontSize:16, fontWeight:'800', color:'#001011' },
-});

@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { sendResetEmail } from '../lib/auth';
+import { useSupabaseAuth } from '../providers/SupabaseAuthProvider';
 import './css/reset.css';
 
 const EMAIL_REGEX = /\S+@\S+\.\S+/;
@@ -19,6 +21,7 @@ function getErrorMessage(error: unknown) {
 }
 
 export default function Reset({ onSendReset }: ResetProps) {
+  const { configError } = useSupabaseAuth();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -44,7 +47,7 @@ export default function Reset({ onSendReset }: ResetProps) {
     try {
       const result = onSendReset
         ? await onSendReset(cleanEmail)
-        : { success: false, message: 'Configure o callback onSendReset para enviar o link de recuperacao.' };
+        : await sendResetEmail(cleanEmail);
 
       if (!result.success) {
         setErr(result.message || 'Nao foi possivel enviar o e-mail.');
@@ -87,6 +90,7 @@ export default function Reset({ onSendReset }: ResetProps) {
 
           {err ? <p className="reset-message reset-message-error">{err}</p> : null}
           {msg ? <p className="reset-message reset-message-ok">{msg}</p> : null}
+          {configError ? <p className="reset-message reset-message-error">{configError}</p> : null}
 
           <button className="reset-button" type="submit" disabled={loading}>
             {loading ? 'Enviando...' : 'Enviar link'}

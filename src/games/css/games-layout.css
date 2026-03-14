@@ -1,0 +1,67 @@
+.games-layout {
+  display: grid;
+  gap: 20px;
+}
+
+.games-layout__header,
+.games-layout__content {
+  border: 1px solid #222b30;
+  border-radius: 20px;
+  background: rgba(16, 19, 22, 0.88);
+}
+
+.games-layout__header {
+  padding: 22px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+}
+
+.games-layout__eyebrow {
+  margin: 0 0 8px;
+  color: #9bb4ba;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.games-layout__title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.games-layout__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.games-layout__link {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #2a3339;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  color: #e6f5f6;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.games-layout__content {
+  padding: 24px;
+}
+
+@media (max-width: 720px) {
+  .games-layout__header,
+  .games-layout__content {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .games-layout__header {
+    align-items: start;
+    flex-direction: column;
+  }
+}

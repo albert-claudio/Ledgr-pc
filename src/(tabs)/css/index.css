@@ -1,0 +1,279 @@
+.home-tab {
+  display: grid;
+  gap: 24px;
+  color: #ffffff;
+}
+
+.home-tab__topbar,
+.home-tab__profile-card,
+.home-tab__catalog-card {
+  display: flex;
+  align-items: center;
+}
+
+.home-tab__topbar {
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.home-tab__heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.home-tab__logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #111111;
+  font-size: 2.2rem;
+  font-weight: 900;
+  background: #ffffff;
+}
+
+.home-tab__heading h1,
+.home-tab__section-title {
+  margin: 0;
+  font-weight: 800;
+}
+
+.home-tab__heading h1 {
+  font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+}
+
+.home-tab__menu {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: transparent;
+}
+
+.home-tab__menu svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.home-tab__desktop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 24px;
+  align-items: start;
+}
+
+.home-tab__main,
+.home-tab__sidebar {
+  display: grid;
+  gap: 28px;
+}
+
+.home-tab__section {
+  display: grid;
+  gap: 14px;
+}
+
+.home-tab__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.home-tab__section-title {
+  font-size: clamp(1.7rem, 2.3vw, 2.3rem);
+  line-height: 0.95;
+}
+
+.home-tab__carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-tab__carousel-button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: #1b1b1d;
+}
+
+.home-tab__carousel-button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-tab__carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(170px, 22%);
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.home-tab__carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.home-tab__poster-card {
+  min-height: 250px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #1a1a1c;
+  scroll-snap-align: start;
+}
+
+.home-tab__poster-card--thin {
+  min-height: 250px;
+}
+
+.home-tab__poster-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.home-tab__sidebar {
+  position: sticky;
+  top: 28px;
+}
+
+.home-tab__profile-card,
+.home-tab__catalog-card {
+  min-height: 132px;
+  padding: 20px;
+  border-radius: 22px;
+  background: #1b1b1d;
+}
+
+.home-tab__profile-card {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-tab__eyebrow {
+  color: #8f9197;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.home-tab__profile-card strong,
+.home-tab__catalog-label {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.home-tab__profile-card p {
+  margin: 0;
+  color: #b1b3b9;
+  font-size: 0.92rem;
+}
+
+.home-tab__catalog-card {
+  justify-content: space-between;
+  gap: 18px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.home-tab__catalog-arrow {
+  color: #a7a9af;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+@media (max-width: 1180px) {
+  .home-tab__desktop-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-tab__sidebar {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .home-tab__carousel-track {
+    grid-auto-columns: minmax(170px, 30%);
+  }
+
+  .home-tab__poster-card,
+  .home-tab__poster-card--thin {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-tab {
+    gap: 24px;
+  }
+
+  .home-tab__heading {
+    gap: 16px;
+  }
+
+  .home-tab__logo {
+    width: 52px;
+    height: 52px;
+    font-size: 1.9rem;
+  }
+
+  .home-tab__menu {
+    width: 48px;
+    height: 48px;
+  }
+
+  .home-tab__section-title {
+    font-size: 1.7rem;
+  }
+
+  .home-tab__sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .home-tab__section-head {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .home-tab__carousel-track {
+    grid-auto-columns: 58%;
+  }
+
+  .home-tab__poster-card,
+  .home-tab__poster-card--thin {
+    min-height: 220px;
+  }
+
+  .home-tab__profile-card,
+  .home-tab__catalog-card {
+    min-height: 0;
+    padding: 18px;
+    border-radius: 20px;
+  }
+}

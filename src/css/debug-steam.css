@@ -1,0 +1,113 @@
+.debug-steam-page {
+  display: grid;
+  gap: 24px;
+}
+
+.debug-steam-page__header,
+.debug-steam-page__summary article,
+.debug-steam-page__card {
+  border: 1px solid #222b30;
+  border-radius: 20px;
+  background: rgba(16, 19, 22, 0.88);
+}
+
+.debug-steam-page__header {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+}
+
+.debug-steam-page__eyebrow {
+  margin: 0 0 8px;
+  color: #9bb4ba;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.debug-steam-page__title {
+  margin: 0;
+  color: #ffffff;
+}
+
+.debug-steam-page__text,
+.debug-steam-page__card p,
+.debug-steam-page__card small {
+  color: #abc0c6;
+  line-height: 1.55;
+}
+
+.debug-steam-page__summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.debug-steam-page__summary article,
+.debug-steam-page__card {
+  padding: 18px;
+}
+
+.debug-steam-page__summary strong,
+.debug-steam-page__card strong {
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.debug-steam-page__summary span,
+.debug-steam-page__card-head span {
+  color: #91a6ad;
+}
+
+.debug-steam-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.debug-steam-page__actions button {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  color: #001011;
+  font-weight: 700;
+  background: linear-gradient(90deg, #5ce1e6 0%, #4dd4d9 100%);
+}
+
+.debug-steam-page__actions button:disabled {
+  opacity: 0.6;
+}
+
+.debug-steam-page__list {
+  display: grid;
+  gap: 14px;
+}
+
+.debug-steam-page__card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.debug-steam-page__card--ok {
+  border-color: rgba(105, 210, 168, 0.4);
+}
+
+.debug-steam-page__card--warning {
+  border-color: rgba(255, 187, 78, 0.4);
+}
+
+.debug-steam-page__card--error {
+  border-color: rgba(255, 110, 110, 0.4);
+}
+
+@media (max-width: 900px) {
+  .debug-steam-page__header,
+  .debug-steam-page__summary {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}

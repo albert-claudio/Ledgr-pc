@@ -1,0 +1,376 @@
+.search-tab {
+  display: grid;
+  gap: 24px;
+  color: #ffffff;
+}
+
+.search-tab__topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.search-tab__heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.search-tab__logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #111111;
+  font-size: 2.2rem;
+  font-weight: 900;
+  background: #ffffff;
+}
+
+.search-tab__heading h1,
+.search-tab__section-title,
+.search-tab__results-head h2 {
+  margin: 0;
+  font-weight: 800;
+}
+
+.search-tab__heading h1 {
+  font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+}
+
+.search-tab__menu {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: transparent;
+}
+
+.search-tab__menu svg,
+.search-tab__search-icon svg,
+.search-tab__carousel-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.search-tab__menu svg {
+  width: 30px;
+  height: 30px;
+}
+
+.search-tab__search-shell {
+  width: min(100%, 820px);
+}
+
+.search-tab__searchbox {
+  min-height: 76px;
+  padding: 0 22px;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  background: #2a2a2d;
+}
+
+.search-tab__searchbox input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.search-tab__searchbox input::placeholder {
+  color: #888b90;
+}
+
+.search-tab__searchbox input:focus {
+  outline: none;
+}
+
+.search-tab__search-icon {
+  color: #8f9197;
+}
+
+.search-tab__search-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.search-tab__section,
+.search-tab__reviews,
+.search-tab__results {
+  display: grid;
+  gap: 16px;
+}
+
+.search-tab__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.search-tab__section-title,
+.search-tab__results-head h2 {
+  font-size: clamp(1.7rem, 2.3vw, 2.3rem);
+  line-height: 0.96;
+}
+
+.search-tab__carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-tab__carousel-button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: #1b1b1d;
+}
+
+.search-tab__carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(170px, 18%);
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.search-tab__carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.search-tab__poster-card {
+  display: grid;
+  gap: 12px;
+  scroll-snap-align: start;
+}
+
+.search-tab__poster-card img {
+  width: 100%;
+  height: 250px;
+  display: block;
+  object-fit: cover;
+  border-radius: 20px;
+  background: #1a1a1c;
+}
+
+.search-tab__poster-meta {
+  display: flex;
+  justify-content: center;
+}
+
+.search-tab__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #6a6d72;
+}
+
+.search-tab__rating .is-active {
+  color: #ffe149;
+}
+
+.search-tab__rating small {
+  margin-left: 8px;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.search-tab__review-list {
+  display: grid;
+  gap: 10px;
+}
+
+.search-tab__review-card {
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.search-tab__review-card:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.search-tab__review-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.search-tab__avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-weight: 800;
+  background: linear-gradient(135deg, #5a5d62 0%, #242427 100%);
+}
+
+.search-tab__review-head strong,
+.search-tab__result-copy strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.98rem;
+}
+
+.search-tab__review-head span,
+.search-tab__result-copy span,
+.search-tab__result-copy p {
+  color: #b0b2b8;
+}
+
+.search-tab__review-card p,
+.search-tab__result-copy p {
+  margin: 10px 0 0;
+  line-height: 1.55;
+}
+
+.search-tab__review-foot {
+  margin-top: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.search-tab__review-foot img {
+  width: 44px;
+  height: 66px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.search-tab__results-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.search-tab__results-head span {
+  color: #a1a3a9;
+}
+
+.search-tab__results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.search-tab__result-card {
+  padding: 14px;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  gap: 12px;
+  background: #171719;
+}
+
+.search-tab__result-card img {
+  width: 98px;
+  height: 142px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.search-tab__result-copy {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.search-tab__empty {
+  padding: 18px 20px;
+  border-radius: 18px;
+  color: #b0b2b8;
+  background: #171719;
+}
+
+@media (max-width: 1180px) {
+  .search-tab__carousel-track {
+    grid-auto-columns: minmax(170px, 24%);
+  }
+}
+
+@media (max-width: 900px) {
+  .search-tab__carousel-track {
+    grid-auto-columns: minmax(170px, 34%);
+  }
+
+  .search-tab__results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .search-tab {
+    gap: 20px;
+  }
+
+  .search-tab__heading {
+    gap: 16px;
+  }
+
+  .search-tab__logo {
+    width: 52px;
+    height: 52px;
+    font-size: 1.9rem;
+  }
+
+  .search-tab__menu {
+    width: 48px;
+    height: 48px;
+  }
+
+  .search-tab__searchbox {
+    min-height: 68px;
+    padding: 0 18px;
+    border-radius: 18px;
+  }
+
+  .search-tab__section-head {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .search-tab__carousel-track {
+    grid-auto-columns: 56%;
+  }
+
+  .search-tab__poster-card img {
+    height: 220px;
+  }
+
+  .search-tab__results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-tab__result-card {
+    grid-template-columns: 1fr;
+  }
+
+  .search-tab__result-card img {
+    width: 100%;
+    height: 220px;
+  }
+}

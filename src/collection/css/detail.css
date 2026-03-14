@@ -1,0 +1,227 @@
+.collection-detail {
+  display: grid;
+  gap: 24px;
+}
+
+.collection-detail__hero,
+.collection-detail__meta-card,
+.collection-detail__card,
+.collection-detail__empty,
+.collection-detail__toolbar {
+  border: 1px solid #222b30;
+  border-radius: 20px;
+  background: rgba(16, 19, 22, 0.88);
+}
+
+.collection-detail__hero,
+.collection-detail__toolbar,
+.collection-detail__empty {
+  padding: 24px;
+}
+
+.collection-detail__hero {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  align-items: start;
+}
+
+.collection-detail__back {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #2a3339;
+  border-radius: 999px;
+  color: #e6f5f6;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.collection-detail__eyebrow {
+  margin: 0 0 8px;
+  color: #9bb4ba;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.collection-detail__title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+}
+
+.collection-detail__text {
+  margin: 12px 0 0;
+  max-width: 58ch;
+  color: #abc0c6;
+  line-height: 1.6;
+}
+
+.collection-detail__meta-card {
+  min-width: 220px;
+  padding: 20px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  background:
+    linear-gradient(180deg, rgba(92, 225, 230, 0.14), rgba(16, 19, 22, 0.92)),
+    rgba(16, 19, 22, 0.88);
+}
+
+.collection-detail__meta-card span,
+.collection-detail__meta-card small {
+  color: #9fb4bb;
+}
+
+.collection-detail__meta-card strong,
+.collection-detail__card strong,
+.collection-detail__empty strong {
+  color: #ffffff;
+}
+
+.collection-detail__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.collection-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.collection-detail__action {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.collection-detail__action--primary {
+  color: #001011;
+  background: linear-gradient(90deg, #5ce1e6 0%, #4dd4d9 100%);
+}
+
+.collection-detail__action--ghost {
+  border: 1px solid #2a3339;
+  color: #e6f5f6;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.collection-detail__grid {
+  display: grid;
+  gap: 16px;
+}
+
+.collection-detail__card {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+}
+
+.collection-detail__cover {
+  width: 96px;
+  aspect-ratio: 0.75;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #071114;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 72%, white 14%), var(--accent));
+}
+
+.collection-detail__card-copy {
+  display: grid;
+  gap: 10px;
+}
+
+.collection-detail__card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.collection-detail__badge {
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  text-transform: capitalize;
+  font-size: 0.78rem;
+}
+
+.collection-detail__badge--playing {
+  color: #baf6f8;
+  background: rgba(92, 225, 230, 0.12);
+}
+
+.collection-detail__badge--wishlist {
+  color: #e5d0ff;
+  background: rgba(139, 108, 255, 0.16);
+}
+
+.collection-detail__badge--completed {
+  color: #d4f8df;
+  background: rgba(105, 210, 168, 0.16);
+}
+
+.collection-detail__card-copy p,
+.collection-detail__empty p {
+  color: #abc0c6;
+  line-height: 1.55;
+}
+
+.collection-detail__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.collection-detail__meta dt {
+  color: #89a0a8;
+  font-size: 0.78rem;
+}
+
+.collection-detail__meta dd {
+  margin: 4px 0 0;
+  color: #f4fbfc;
+}
+
+.collection-detail__empty {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+@media (max-width: 900px) {
+  .collection-detail__hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .collection-detail__hero,
+  .collection-detail__toolbar,
+  .collection-detail__card,
+  .collection-detail__empty {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .collection-detail__card {
+    grid-template-columns: 1fr;
+  }
+
+  .collection-detail__cover {
+    width: 100%;
+    max-width: 120px;
+  }
+}

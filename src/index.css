@@ -4,9 +4,18 @@
   box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
 body {
-  background-color: #fff;
+  background: #09090a;
+  color: #ffffff;
   font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
 }
 
 a {
@@ -16,12 +25,17 @@ a {
 button {
   cursor: pointer;
   border: none;
+  font: inherit;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
 }
 
 .app {
-  display: flex;
   width: 100%;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+  min-height: 100vh;
 }

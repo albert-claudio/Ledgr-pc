@@ -1,0 +1,118 @@
+.verify-code-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(92, 225, 230, 0.18), transparent 25%),
+    linear-gradient(180deg, #111417 0%, #0a0d0f 100%);
+}
+
+.verify-code-shell {
+  width: min(100%, 460px);
+  padding: 30px 28px;
+  border: 1px solid #222b30;
+  border-radius: 22px;
+  background: rgba(16, 19, 22, 0.92);
+}
+
+.verify-code-logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #091114;
+  font-size: 2.1rem;
+  font-weight: 900;
+  background: #ffffff;
+}
+
+.verify-code-title {
+  margin: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+.verify-code-subtitle {
+  margin: 12px 0 0;
+  text-align: center;
+  color: #abc0c6;
+  line-height: 1.6;
+}
+
+.verify-code-form {
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.verify-code-input {
+  width: 100%;
+  height: 50px;
+  border: 1px solid #2a3339;
+  border-radius: 12px;
+  padding: 0 14px;
+  text-align: center;
+  letter-spacing: 0.35em;
+  color: #ffffff;
+  background: rgba(9, 12, 14, 0.8);
+}
+
+.verify-code-input:focus {
+  outline: none;
+  border-color: #5ce1e6;
+  box-shadow: 0 0 0 3px rgba(92, 225, 230, 0.12);
+}
+
+.verify-code-message {
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.verify-code-message-error {
+  color: #ff8e8e;
+}
+
+.verify-code-button {
+  min-height: 46px;
+  border-radius: 12px;
+  color: #001011;
+  font-weight: 800;
+  background: linear-gradient(90deg, #5ce1e6 0%, #4dd4d9 100%);
+}
+
+.verify-code-button:disabled {
+  opacity: 0.7;
+}
+
+.verify-code-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.verify-code-link,
+.verify-code-link-btn {
+  color: #9de7e9;
+  font-size: 0.86rem;
+  background: transparent;
+}
+
+@media (max-width: 560px) {
+  .verify-code-page {
+    padding: 12px;
+  }
+
+  .verify-code-shell {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  .verify-code-links {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

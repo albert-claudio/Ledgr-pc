@@ -1,0 +1,202 @@
+.status-detail {
+  display: grid;
+  gap: 24px;
+}
+
+.status-detail__hero,
+.status-detail__meta-card,
+.status-detail__toolbar,
+.status-detail__card,
+.status-detail__empty {
+  border: 1px solid #222b30;
+  border-radius: 20px;
+  background: rgba(16, 19, 22, 0.88);
+}
+
+.status-detail__hero,
+.status-detail__toolbar,
+.status-detail__empty {
+  padding: 24px;
+}
+
+.status-detail__hero {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  align-items: start;
+}
+
+.status-detail__back {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #2a3339;
+  border-radius: 999px;
+  color: #e6f5f6;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.status-detail__eyebrow {
+  margin: 0 0 8px;
+  color: #9bb4ba;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.status-detail__title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+}
+
+.status-detail__text {
+  margin: 12px 0 0;
+  max-width: 58ch;
+  color: #abc0c6;
+  line-height: 1.6;
+}
+
+.status-detail__meta-card {
+  min-width: 220px;
+  padding: 20px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  background:
+    linear-gradient(180deg, rgba(92, 225, 230, 0.14), rgba(16, 19, 22, 0.92)),
+    rgba(16, 19, 22, 0.88);
+}
+
+.status-detail__meta-card span,
+.status-detail__meta-card small {
+  color: #9fb4bb;
+}
+
+.status-detail__meta-card strong,
+.status-detail__card strong,
+.status-detail__empty strong {
+  color: #ffffff;
+}
+
+.status-detail__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.status-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.status-detail__chip,
+.status-detail__action {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.status-detail__chip {
+  border: 1px solid #2a3339;
+  color: #e6f5f6;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.status-detail__action {
+  color: #001011;
+  background: linear-gradient(90deg, #5ce1e6 0%, #4dd4d9 100%);
+}
+
+.status-detail__grid {
+  display: grid;
+  gap: 16px;
+}
+
+.status-detail__card {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+}
+
+.status-detail__cover {
+  width: 96px;
+  aspect-ratio: 0.75;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #071114;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 72%, white 14%), var(--accent));
+}
+
+.status-detail__card-copy {
+  display: grid;
+  gap: 10px;
+}
+
+.status-detail__card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-detail__card-head span,
+.status-detail__meta dt {
+  color: #89a0a8;
+}
+
+.status-detail__card-copy p {
+  color: #abc0c6;
+  line-height: 1.55;
+}
+
+.status-detail__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.status-detail__meta dd {
+  margin: 4px 0 0;
+  color: #f4fbfc;
+}
+
+.status-detail__empty {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+@media (max-width: 900px) {
+  .status-detail__hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .status-detail__hero,
+  .status-detail__toolbar,
+  .status-detail__card,
+  .status-detail__empty {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .status-detail__card {
+    grid-template-columns: 1fr;
+  }
+
+  .status-detail__cover {
+    width: 100%;
+    max-width: 120px;
+  }
+}

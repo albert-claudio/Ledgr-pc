@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { checkUsernameAvailability, signupWithPassword } from '../lib/auth';
+import { useSupabaseAuth } from '../providers/SupabaseAuthProvider';
 import './css/signup.css';
 
 const EMAIL_REGEX = /\S+@\S+\.\S+/;
@@ -53,6 +55,7 @@ function getErrorMessage(error: unknown) {
 
 export default function Signup({ onSignup, onCheckUsername }: SignupProps) {
   const navigate = useNavigate();
+  const { configError } = useSupabaseAuth();
 
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -87,7 +90,7 @@ export default function Signup({ onSignup, onCheckUsername }: SignupProps) {
       try {
         const result = onCheckUsername
           ? await onCheckUsername(slug)
-          : { available: true, suggestions: buildLocalSuggestions(slug) };
+          : await checkUsernameAvailability(slug);
 
         if (!active) return;
 
@@ -151,7 +154,7 @@ export default function Signup({ onSignup, onCheckUsername }: SignupProps) {
 
       const result = onSignup
         ? await onSignup({ username: cleanUsername, email: cleanEmail, password })
-        : { success: false, message: 'Configure o callback onSignup para cadastrar.' };
+        : await signupWithPassword({ username: cleanUsername, email: cleanEmail, password });
 
       if (!result.success) {
         setErr(result.message || 'Nao foi possivel criar sua conta.');
@@ -294,6 +297,7 @@ export default function Signup({ onSignup, onCheckUsername }: SignupProps) {
 
             {err ? <p className="signup-message signup-message-error">{err}</p> : null}
             {ok ? <p className="signup-message signup-message-ok">{ok}</p> : null}
+            {configError ? <p className="signup-message signup-message-error">{configError}</p> : null}
 
             <button className="signup-button" type="submit" disabled={loading}>
               {loading ? 'Criando conta...' : 'Criar conta'}

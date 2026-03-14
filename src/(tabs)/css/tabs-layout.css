@@ -1,0 +1,133 @@
+.tabs-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(22, 225, 243, 0.09), transparent 20%),
+    linear-gradient(180deg, #0e0e0f 0%, #09090a 100%);
+}
+
+.tabs-layout__sidebar {
+  padding: 22px 12px 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  background: rgba(14, 14, 15, 0.92);
+}
+
+.tabs-layout__brand {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: #ffffff;
+}
+
+.tabs-layout__logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #0d0d0e;
+  font-size: 1.7rem;
+  font-weight: 900;
+  background: #ffffff;
+}
+
+.tabs-layout__brand-text {
+  color: #9b9ea5;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.tabs-layout__nav {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+}
+
+.tabs-layout__nav-link {
+  padding: 12px 8px;
+  border-radius: 16px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: #83868d;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tabs-layout__nav-link:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #f3f4f5;
+}
+
+.tabs-layout__nav-link--active {
+  color: #16e1f3;
+}
+
+.tabs-layout__nav-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tabs-layout__nav-link--active .tabs-layout__nav-icon {
+  background: rgba(22, 225, 243, 0.14);
+}
+
+.tabs-layout__nav-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tabs-layout__nav-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.tabs-layout__content {
+  padding: 22px 28px 28px;
+}
+
+@media (max-width: 900px) {
+  .tabs-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .tabs-layout__sidebar {
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-right: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    grid-row: 2;
+    flex-direction: row;
+    justify-content: space-between;
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+  }
+
+  .tabs-layout__brand {
+    display: none;
+  }
+
+  .tabs-layout__nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .tabs-layout__content {
+    padding: 20px 18px 96px;
+  }
+}

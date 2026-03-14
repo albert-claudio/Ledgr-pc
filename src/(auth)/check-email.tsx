@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { resendSignupEmail } from '../lib/auth';
+import { useSupabaseAuth } from '../providers/SupabaseAuthProvider';
 import './css/check-email.css';
 
 type ResendResult = {
@@ -19,6 +21,7 @@ function getErrorMessage(error: unknown) {
 export default function CheckEmail({ onResend }: CheckEmailProps) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { configError } = useSupabaseAuth();
   const email = searchParams.get('email')?.trim() ?? '';
 
   const [loading, setLoading] = useState(false);
@@ -39,7 +42,7 @@ export default function CheckEmail({ onResend }: CheckEmailProps) {
     try {
       const result = onResend
         ? await onResend(email)
-        : { success: false, message: 'Configure o callback onResend para reenviar o e-mail.' };
+        : await resendSignupEmail(email);
 
       if (!result.success) {
         setErr(result.message || 'Nao foi possivel reenviar o e-mail agora.');
@@ -91,6 +94,7 @@ export default function CheckEmail({ onResend }: CheckEmailProps) {
 
         {err ? <p className="check-email-message check-email-message-error">{err}</p> : null}
         {ok ? <p className="check-email-message check-email-message-ok">{ok}</p> : null}
+        {configError ? <p className="check-email-message check-email-message-error">{configError}</p> : null}
       </section>
     </main>
   );

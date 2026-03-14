@@ -1,0 +1,124 @@
+.catalog-page {
+  display: grid;
+  gap: 24px;
+}
+
+.catalog-page__header,
+.catalog-page__filters,
+.catalog-page__card {
+  border: 1px solid #222b30;
+  border-radius: 20px;
+  background: rgba(16, 19, 22, 0.88);
+}
+
+.catalog-page__header,
+.catalog-page__filters {
+  padding: 24px;
+}
+
+.catalog-page__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+}
+
+.catalog-page__eyebrow {
+  margin: 0 0 8px;
+  color: #9bb4ba;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.catalog-page__title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+}
+
+.catalog-page__text,
+.catalog-page__card-copy p {
+  color: #abc0c6;
+  line-height: 1.6;
+}
+
+.catalog-page__filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.catalog-page__filters label {
+  display: grid;
+  gap: 8px;
+  color: #d4dee1;
+  font-size: 0.92rem;
+}
+
+.catalog-page__filters select {
+  height: 46px;
+  border: 1px solid #2a3339;
+  border-radius: 12px;
+  padding: 0 12px;
+  color: #ffffff;
+  background: rgba(9, 12, 14, 0.8);
+}
+
+.catalog-page__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.catalog-page__card {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.catalog-page__cover {
+  width: 100%;
+  min-height: 180px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #071114;
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 72%, white 14%), var(--accent));
+}
+
+.catalog-page__card-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.catalog-page__card-copy strong {
+  color: #ffffff;
+}
+
+.catalog-page__card-copy span {
+  color: #91a6ad;
+  font-size: 0.88rem;
+}
+
+.catalog-page__card-actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.catalog-page__link {
+  color: #9de7e9;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 980px) {
+  .catalog-page__header,
+  .catalog-page__filters,
+  .catalog-page__grid {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}

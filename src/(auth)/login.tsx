@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { loginWithPassword } from '../lib/auth';
+import { useSupabaseAuth } from '../providers/SupabaseAuthProvider';
 import './css/login.css';
 
 const EMAIL_REGEX = /\S+@\S+\.\S+/;
@@ -27,6 +29,7 @@ function getErrorMessage(error: unknown) {
 export default function Login({ onLogin }: LoginProps) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { configError } = useSupabaseAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -61,7 +64,7 @@ export default function Login({ onLogin }: LoginProps) {
     try {
       const result = onLogin
         ? await onLogin({ email: cleanEmail, password })
-        : { success: false, message: 'Configure o callback onLogin para autenticar.' };
+        : await loginWithPassword(cleanEmail, password);
 
       if (!result.success) {
         setErr(result.message || 'E-mail ou senha incorretos.');
@@ -71,7 +74,7 @@ export default function Login({ onLogin }: LoginProps) {
       setOk('Login realizado com sucesso.');
       setSuccessVisible(true);
       setTimeout(() => {
-        navigate(result.redirectTo || '/');
+        navigate(result.redirectTo || '/home');
       }, 1000);
     } catch (error) {
       setErr(getErrorMessage(error));
@@ -145,6 +148,7 @@ export default function Login({ onLogin }: LoginProps) {
 
             {err ? <p className="login-message login-message-error">{err}</p> : null}
             {ok ? <p className="login-message login-message-ok">{ok}</p> : null}
+            {configError ? <p className="login-message login-message-error">{configError}</p> : null}
 
             <div className="login-links">
               <Link className="login-link" to="/signup">
@@ -173,4 +177,3 @@ export default function Login({ onLogin }: LoginProps) {
     </main>
   );
 }
-

@@ -1,0 +1,112 @@
+.root-layout {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(92, 225, 230, 0.18), transparent 25%),
+    radial-gradient(circle at 90% 0%, rgba(77, 212, 217, 0.16), transparent 22%),
+    linear-gradient(180deg, #0d1013 0%, #090c0f 100%);
+}
+
+.root-layout__glow {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 999px;
+  filter: blur(88px);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.root-layout__glow--left {
+  left: -140px;
+  top: -120px;
+  background: #5ce1e6;
+}
+
+.root-layout__glow--right {
+  right: -150px;
+  bottom: -180px;
+  background: #4dd4d9;
+}
+
+.root-layout__header,
+.root-layout__content {
+  width: min(100%, 1160px);
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.root-layout__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.root-layout__eyebrow {
+  margin: 0 0 8px;
+  color: #9bb4ba;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.root-layout__title {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.8rem, 2.7vw, 2.6rem);
+}
+
+.root-layout__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.root-layout__link {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #2a3339;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  color: #e6f5f6;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.root-layout__link--active {
+  color: #001011;
+  border-color: transparent;
+  background: linear-gradient(90deg, #5ce1e6 0%, #4dd4d9 100%);
+}
+
+.root-layout__content {
+  border: 1px solid #222b30;
+  border-radius: 24px;
+  padding: 24px;
+  background: rgba(10, 13, 15, 0.82);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 720px) {
+  .root-layout {
+    padding: 12px;
+  }
+
+  .root-layout__header,
+  .root-layout__content {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .root-layout__header {
+    flex-direction: column;
+    align-items: start;
+  }
+}
